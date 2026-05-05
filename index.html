@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cesca Fits - Custom Fashion & Tailoring</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#FFF9E6',
+                            100: '#FFF0BF',
+                            200: '#FFE080',
+                            300: '#FFD040',
+                            400: '#F5C518',
+                            500: '#D4A910',
+                            600: '#B8920E',
+                            700: '#8C6F0A',
+                            800: '#604C07',
+                            900: '#3A2E04',
+                        },
+                        dark: {
+                            50: '#F5F5F5',
+                            100: '#E0E0E0',
+                            200: '#B0B0B0',
+                            300: '#808080',
+                            400: '#505050',
+                            500: '#303030',
+                            600: '#1A1A1A',
+                            700: '#111111',
+                            800: '#0A0A0A',
+                            900: '#050505',
+                        }
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; }
+        
+        .font-display { font-family: 'Playfair Display', serif; }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 40%, #303030 100%);
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4A910, #F5C518, #D4A910);
+        }
+        
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FFE080, #F5C518, #D4A910);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212,169,16,0.15);
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(212,169,16,0.4);
+            background: rgba(255,255,255,0.06);
+        }
+        
+        .img-hover-zoom {
+            overflow: hidden;
+        }
+        .img-hover-zoom img {
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .img-hover-zoom:hover img {
+            transform: scale(1.08);
+        }
+        
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .fade-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .fade-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .fade-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .fade-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .pulse-gold {
+            animation: pulseGold 2s infinite;
+        }
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212,169,16,0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(212,169,16,0); }
+        }
+        
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(212,169,16,0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .whatsapp-float {
+            animation: whatsappBounce 2s ease-in-out infinite;
+        }
+        @keyframes whatsappBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #D4A910 !important;
+            box-shadow: 0 0 0 3px rgba(212,169,16,0.2);
+        }
+        
+        .category-card.active {
+            border-color: #F5C518 !important;
+            background: rgba(212,169,16,0.1) !important;
+        }
+        
+        .category-card.active .cat-icon {
+            color: #F5C518;
+        }
+        
+        .upload-zone {
+            border: 2px dashed rgba(212,169,16,0.3);
+            transition: all 0.3s ease;
+        }
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: rgba(212,169,16,0.7);
+            background: rgba(212,169,16,0.05);
+        }
+        
+        .preview-img {
+            animation: fadeInScale 0.3s ease;
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A0A; }
+        ::-webkit-scrollbar-thumb { background: #D4A910; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F5C518; }
+        
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #D4A910;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .modal-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .modal-content {
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+        
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+        .stagger-6 { transition-delay: 0.6s; }
+    </style>
+</head>
+<body class="bg-dark-900 text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center">
+                        <span class="font-display font-bold text-dark-900 text-lg">C</span>
+                    </div>
+                    <span class="font-display text-2xl font-bold text-gold-gradient">Cesca Fits</span>
+                </a>
+                
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors">Home</a>
+                    <a href="#services" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors">Services</a>
+                    <a href="#gallery" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors">Gallery</a>
+                    <a href="#how-it-works" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors">How It Works</a>
+                    <a href="#order" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors">Order</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-gray-300 hover:text-white transition-colors">Contact</a>
+                </div>
+                
+                <!-- CTA + Mobile -->
+                <div class="flex items-center gap-4">
+                    <a href="#order" class="hidden sm:inline-flex gold-gradient text-dark-900 font-semibold px-6 py-2.5 rounded-full text-sm hover:opacity-90 transition-opacity">
+                        Order Now
+                    </a>
+                    <button id="mobileMenuBtn" class="md:hidden text-white">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-dark-800/95 backdrop-blur-xl border-t border-gold-700/20">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#home" class="block text-gray-300 hover:text-gold-400 transition-colors mobile-link">Home</a>
+                <a href="#services" class="block text-gray-300 hover:text-gold-400 transition-colors mobile-link">Services</a>
+                <a href="#gallery" class="block text-gray-300 hover:text-gold-400 transition-colors mobile-link">Gallery</a>
+                <a href="#how-it-works" class="block text-gray-300 hover:text-gold-400 transition-colors mobile-link">How It Works</a>
+                <a href="#order" class="block text-gray-300 hover:text-gold-400 transition-colors mobile-link">Order</a>
+                <a href="#contact" class="block text-gray-300 hover:text-gold-400 transition-colors mobile-link">Contact</a>
+                <a href="#order" class="block gold-gradient text-dark-900 font-semibold px-6 py-3 rounded-full text-sm text-center mt-4">Order Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-20 right-10 w-72 h-72 bg-gold-500/5 rounded-full blur-3xl float"></div>
+        <div class="absolute bottom-20 left-10 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl float" style="animation-delay: -3s;"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gold-500/3 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="fade-up">
+                        <span class="inline-flex items-center gap-2 gold-gradient text-dark-900 text-xs font-bold px-4 py-2 rounded-full uppercase tracking-widest">
+                            <i data-lucide="sparkles" class="w-3 h-3"></i>
+                            Premium Custom Fashion
+                        </span>
+                    </div>
+                    <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight fade-up stagger-1">
+                        Your Style,<br>
+                        <span class="text-gold-gradient">Perfectly Tailored</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg max-w-xl leading-relaxed fade-up stagger-2">
+                        From elegant dresses to sharp suits — we bring your vision to life with premium fabrics and expert craftsmanship. Male and female outfits, made just for you.
+                    </p>
+                    <div class="flex flex-wrap gap-4 fade-up stagger-3">
+                        <a href="#order" class="gold-gradient text-dark-900 font-bold px-8 py-4 rounded-full text-sm hover:opacity-90 transition-opacity inline-flex items-center gap-2">
+                            <i data-lucide="scissors" class="w-4 h-4"></i>
+                            Start Your Order
+                        </a>
+                        <a href="#gallery" class="border border-gold-500/40 text-gold-400 font-semibold px-8 py-4 rounded-full text-sm hover:bg-gold-500/10 transition-all inline-flex items-center gap-2">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                            View Gallery
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-8 pt-4 fade-up stagger-4">
+                        <div class="text-center">
+                            <p class="font-display text-3xl font-bold text-gold-gradient">500+</p>
+                            <p class="text-gray-500 text-xs uppercase tracking-wider">Happy Clients</p>
+                        </div>
+                        <div class="w-px h-12 bg-gold-500/20"></div>
+                        <div class="text-center">
+                            <p class="font-display text-3xl font-bold text-gold-gradient">100%</p>
+                            <p class="text-gray-500 text-xs uppercase tracking-wider">Custom Made</p>
+                        </div>
+                        <div class="w-px h-12 bg-gold-500/20"></div>
+                        <div class="text-center">
+                            <p class="font-display text-3xl font-bold text-gold-gradient">⚡</p>
+                            <p class="text-gray-500 text-xs uppercase tracking-wider">Fast Delivery</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative hidden lg:block">
+                    <div class="relative">
+                        <div class="absolute -inset-4 gold-gradient rounded-3xl opacity-10 blur-2xl"></div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-4">
+                                <div class="img-hover-zoom rounded-2xl overflow-hidden shadow-2xl">
+                                    <img src="https://i.pinimg.com/736x/9f/65/c8/9f65c83e978e73109959d7ee669141f8.jpg" alt="Female Fashion" class="w-full h-64 object-cover">
+                                </div>
+                                <div class="img-hover-zoom rounded-2xl overflow-hidden shadow-2xl">
+                                    <img src="https://i.pinimg.com/736x/6b/d7/c3/6bd7c3004173ab3b6dd9685858842b73.jpg" alt="Fashion Detail" class="w-full h-40 object-cover">
+                                </div>
+                            </div>
+                            <div class="space-y-4 pt-8">
+                                <div class="img-hover-zoom rounded-2xl overflow-hidden shadow-2xl">
+                                    <img src="https://i.pinimg.com/736x/b5/4e/db/b54edb75f2c183bd266dbf20f13c729a.jpg" alt="Male Fashion" class="w-full h-40 object-cover">
+                                </div>
+                                <div class="img-hover-zoom rounded-2xl overflow-hidden shadow-2xl">
+                                    <img src="https://i.pinimg.com/474x/67/c1/06/67c106d08a7e7df12198e102afd912f9.jpg?nii=t" alt="Fashion Design" class="w-full h-64 object-cover">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-gray-500 text-xs uppercase tracking-widest">Scroll</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gold-500"></i>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-dark-800 relative">
+        <div class="absolute inset-0 shimmer"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="fade-up inline-block text-gold-400 text-sm font-semibold uppercase tracking-widest mb-4">Our Services</span>
+                <h2 class="fade-up font-display text-4xl sm:text-5xl font-bold mb-6">
+                    Crafted With <span class="text-gold-gradient">Passion</span> & Precision
+                </h2>
+                <p class="fade-up text-gray-400 text-lg">Whether it's a wedding, corporate event, or everyday style — we create outfits that make you stand out.</p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Female Tailoring -->
+                <div class="fade-up stagger-1 glass-card rounded-2xl p-8 text-center group transition-all duration-500 hover:-translate-y-2">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gold-500/10 flex items-center justify-center group-hover:bg-gold-500/20 transition-colors">
+                        <i data-lucide="shirt" class="w-8 h-8 text-gold-400"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Female Outfits</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Dresses, skirts, blouses, gowns, traditional wear — custom-fitted to your exact measurements.</p>
+                </div>
+                
+                <!-- Male Tailoring -->
+                <div class="fade-up stagger-2 glass-card rounded-2xl p-8 text-center group transition-all duration-500 hover:-translate-y-2">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gold-500/10 flex items-center justify-center group-hover:bg-gold-500/20 transition-colors">
+                        <i data-lucide="user" class="w-8 h-8 text-gold-400"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Male Outfits</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Suits, shirts, trousers, agbada, kaftans — sharp and stylish, tailored for your frame.</p>
+                </div>
+                
+                <!-- Custom Design -->
+                <div class="fade-up stagger-3 glass-card rounded-2xl p-8 text-center group transition-all duration-500 hover:-translate-y-2">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gold-500/10 flex items-center justify-center group-hover:bg-gold-500/20 transition-colors">
+                        <i data-lucide="palette" class="w-8 h-8 text-gold-400"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Custom Designs</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Got a picture? Send it! We'll recreate any design you love with your own perfect fit.</p>
+                </div>
+                
+                <!-- Alterations -->
+                <div class="fade-up stagger-4 glass-card rounded-2xl p-8 text-center group transition-all duration-500 hover:-translate-y-2">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gold-500/10 flex items-center justify-center group-hover:bg-gold-500/20 transition-colors">
+                        <i data-lucide="ruler" class="w-8 h-8 text-gold-400"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Alterations</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Need adjustments? We alter and perfect your existing outfits for the ideal fit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="fade-up inline-block text-gold-400 text-sm font-semibold uppercase tracking-widest mb-4">Our Work</span>
+                <h2 class="fade-up font-display text-4xl sm:text-5xl font-bold mb-6">
+                    Recent <span class="text-gold-gradient">Creations</span>
+                </h2>
+                <p class="fade-up text-gray-400 text-lg">Every piece tells a story. See what we've been creating for our amazing clients.</p>
+            </div>
+            
+            <!-- Filter tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 fade-up">
+                <button class="gallery-filter active px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="all">All</button>
+                <button class="gallery-filter px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="female">Female</button>
+                <button class="gallery-filter px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="male">Male</button>
+                <button class="gallery-filter px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="traditional">Traditional</button>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="galleryGrid">
+                <div class="gallery-item img-hover-zoom rounded-xl overflow-hidden aspect-[3/4] relative group cursor-pointer" data-category="female">
+                    <img src="https://i.pinimg.com/736x/30/50/54/3050544441d27c90dfa218cd5176e0c8.jpg" alt="Female Outfit" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-sm font-medium">Elegant Gown</span>
+                    </div>
+                </div>
+                <div class="gallery-item img-hover-zoom rounded-xl overflow-hidden aspect-[3/4] relative group cursor-pointer" data-category="male">
+                    <img src="https://i.pinimg.com/736x/15/30/46/153046817a2c2104395277d036731bca.jpg" alt="Male Suit" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-sm font-medium">Classic Suit</span>
+                    </div>
+                </div>
+                <div class="gallery-item img-hover-zoom rounded-xl overflow-hidden aspect-[3/4] relative group cursor-pointer" data-category="female">
+                    <img src="https://i.pinimg.com/originals/25/ef/a4/25efa4074e30549cb6e72bb4ee0e99c5.jpg?nii=t" alt="Female Dress" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-sm font-medium">A-Line Dress</span>
+                    </div>
+                </div>
+                <div class="gallery-item img-hover-zoom rounded-xl overflow-hidden aspect-[3/4] relative group cursor-pointer" data-category="traditional">
+                    <img src="https://i.pinimg.com/originals/d2/8c/48/d28c48fc16158d945bb83b677970859e.jpg?nii=t" alt="Traditional Wear" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-sm font-medium">Traditional Set</span>
+                    </div>
+                </div>
+                <div class="gallery-item img-hover-zoom rounded-xl overflow-hidden aspect-[3/4] relative group cursor-pointer" data-category="male">
+                    <img src="https://i.pinimg.com/originals/bc/08/e5/bc08e5192103e18fd274bcbbfb38bdd4.jpg" alt="Kaftan" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-sm font-medium">Kaftan</span>
+                    </div>
+                </div>
+                <div class="gallery-item img-hover-zoom rounded-xl overflow-hidden aspect-[3/4] relative group cursor-pointer" data-category="female">
+                    <img src="https://i.pinimg.com/736x/11/04/1f/11041f3c93000c3c348adf24882c793b.jpg" alt="Blouse" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-sm font-medium">Chic Blouse</span>
+                    </div>
+                </div>
+                <div class="gallery-item img-hover-zoom rounded-xl overflow-hidden aspect-[3/4] relative group cursor-pointer" data-category="traditional">
+                    <img src="https://i.pinimg.com/736x/e5/e2/86/e5e286f0073b877fe3481b10bfdf17ec.jpg" alt="Agbada" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-sm font-medium">Agbada Set</span>
+                    </div>
+                </div>
+                <div class="gallery-item img-hover-zoom rounded-xl overflow-hidden aspect-[3/4] relative group cursor-pointer" data-category="male">
+                    <img src="https://i.pinimg.com/736x/00/e5/f2/00e5f28260333dc5f080c5e5e36c08af.jpg" alt="Shirt & Trouser" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-sm font-medium">Smart Casual</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-24 bg-dark-800 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="fade-up inline-block text-gold-400 text-sm font-semibold uppercase tracking-widest mb-4">Process</span>
+                <h2 class="fade-up font-display text-4xl sm:text-5xl font-bold mb-6">
+                    How It <span class="text-gold-gradient">Works</span>
+                </h2>
+                <p class="fade-up text-gray-400 text-lg">Getting your custom outfit is as easy as 1-2-3-4!</p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="fade-up stagger-1 text-center relative">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full gold-gradient flex items-center justify-center">
+                        <span class="font-display text-3xl font-bold text-dark-900">1</span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-2">Choose Your Design</h3>
+                    <p class="text-gray-400 text-sm">Pick a style or upload a photo of what you want</p>
+                    <div class="hidden lg:block absolute top-10 right-0 translate-x-1/2 w-20">
+                        <i data-lucide="arrow-right" class="w-8 h-8 text-gold-500/30"></i>
+                    </div>
+                </div>
+                <div class="fade-up stagger-2 text-center relative">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full gold-gradient flex items-center justify-center">
+                        <span class="font-display text-3xl font-bold text-dark-900">2</span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-2">Share Measurements</h3>
+                    <p class="text-gray-400 text-sm">Fill in your details and measurements via our form</p>
+                    <div class="hidden lg:block absolute top-10 right-0 translate-x-1/2 w-20">
+                        <i data-lucide="arrow-right" class="w-8 h-8 text-gold-500/30"></i>
+                    </div>
+                </div>
+                <div class="fade-up stagger-3 text-center relative">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full gold-gradient flex items-center justify-center">
+                        <span class="font-display text-3xl font-bold text-dark-900">3</span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-2">Send via WhatsApp</h3>
+                    <p class="text-gray-400 text-sm">Your order is sent directly to us on WhatsApp</p>
+                    <div class="hidden lg:block absolute top-10 right-0 translate-x-1/2 w-20">
+                        <i data-lucide="arrow-right" class="w-8 h-8 text-gold-500/30"></i>
+                    </div>
+                </div>
+                <div class="fade-up stagger-4 text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-full gold-gradient flex items-center justify-center">
+                        <span class="font-display text-3xl font-bold text-dark-900">4</span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-2">Get Your Outfit!</h3>
+                    <p class="text-gray-400 text-sm">We tailor and deliver your perfect outfit</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order" class="py-24 bg-dark-900 relative overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute top-20 right-0 w-64 h-64 bg-gold-500/5 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="fade-up inline-block text-gold-400 text-sm font-semibold uppercase tracking-widest mb-4">Place Your Order</span>
+                <h2 class="fade-up font-display text-4xl sm:text-5xl font-bold mb-6">
+                    Order Your <span class="text-gold-gradient">Custom Outfit</span>
+                </h2>
+                <p class="fade-up text-gray-400 text-lg">Fill in the details below and we'll receive your order on WhatsApp instantly!</p>
+            </div>
+            
+            <div class="glass-card rounded-3xl p-6 sm:p-10 fade-up">
+                <form id="orderForm" class="space-y-8">
+                    <!-- Gender Selection -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-4">I'm ordering for:</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <button type="button" class="gender-btn active glass-card rounded-xl p-6 text-center transition-all hover:-translate-y-1" data-gender="female">
+                                <i data-lucide="user" class="w-8 h-8 mx-auto mb-2 text-gold-400"></i>
+                                <span class="font-semibold">Female</span>
+                            </button>
+                            <button type="button" class="gender-btn glass-card rounded-xl p-6 text-center transition-all hover:-translate-y-1" data-gender="male">
+                                <i data-lucide="user" class="w-8 h-8 mx-auto mb-2 text-gold-400"></i>
+                                <span class="font-semibold">Male</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Personal Info -->
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2">Full Name *</label>
+                            <input type="text" id="fullName" required placeholder="Enter your full name" class="w-full bg-dark-700/50 border border-gold-500/20 rounded-xl px-4 py-3 text-white placeholder-gray-500 text-sm transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2">Phone Number *</label>
+                            <input type="tel" id="phone" required placeholder="e.g. 0530 798 232" class="w-full bg-dark-700/50 border border-gold-500/20 rounded-xl px-4 py-3 text-white placeholder-gray-500 text-sm transition-all">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2">Email Address</label>
+                        <input type="email" id="email" placeholder="your@email.com" class="w-full bg-dark-700/50 border border-gold-500/20 rounded-xl px-4 py-3 text-white placeholder-gray-500 text-sm transition-all">
+                    </div>
+                    
+                    <!-- Outfit Type -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2">Type of Outfit *</label>
+                        <select id="outfitType" required class="w-full bg-dark-700/50 border border-gold-500/20 rounded-xl px-4 py-3 text-white text-sm transition-all appearance-none cursor-pointer">
+                            <option value="" class="bg-dark-800">Select outfit type</option>
+                            <option value="Dress/Gown" class="bg-dark-800">Dress / Gown</option>
+                            <option value="Skirt & Blouse" class="bg-dark-800">Skirt & Blouse</option>
+                            <option value="Trouser Suit" class="bg-dark-800">Trouser Suit</option>
+                            <option value="Skirt Suit" class="bg-dark-800">Skirt Suit</option>
+                            <option value="Kaftan" class="bg-dark-800">Kaftan</option>
+                            <option value="Agbada" class="bg-dark-800">Agbada</option>
+                            <option value="Shirt & Trouser" class="bg-dark-800">Shirt & Trouser</option>
+                            <option value="Complete Suit" class="bg-dark-800">Complete Suit (Jacket + Trouser)</option>
+                            <option value="Traditional Wear" class="bg-dark-800">Traditional Wear</option>
+                            <option value="Ankara Style" class="bg-dark-800">Ankara Style</option>
+                            <option value="Lace Style" class="bg-dark-800">Lace Style</option>
+                            <option value="Wedding Dress/Suit" class="bg-dark-800">Wedding Dress / Suit</option>
+                            <option value="Other" class="bg-dark-800">Other (specify in description)</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Fabric -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2">Fabric Preference</label>
+                        <select id="fabric" class="w-full bg-dark-700/50 border border-gold-500/20 rounded-xl px-4 py-3 text-white text-sm transition-all appearance-none cursor-pointer">
+                            <option value="" class="bg-dark-800">Select fabric (or specify in description)</option>
+                            <option value="Ankara" class="bg-dark-800">Ankara</option>
+                            <option value="Lace" class="bg-dark-800">Lace</option>
+                            <option value="Satin" class="bg-dark-800">Satin</option>
+                            <option value="Silk" class="bg-dark-800">Silk</option>
+                            <option value="Chiffon" class="bg-dark-800">Chiffon</option>
+                            <option value="Cotton" class="bg-dark-800">Cotton</option>
+                            <option value="Linen" class="bg-dark-800">Linen</option>
+                            <option value="Velvet" class="bg-dark-800">Velvet</option>
+                            <option value="Wool" class="bg-dark-800">Wool</option>
+                            <option value="I have my own fabric" class="bg-dark-800">I have my own fabric</option>
+                            <option value="Need recommendation" class="bg-dark-800">Need recommendation</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Measurements -->
+                    <div class="border-t border-gold-500/10 pt-8">
+                        <h3 class="font-display text-xl font-bold mb-2 text-gold-gradient">Measurements</h3>
+                        <p class="text-gray-500 text-sm mb-6">Enter your measurements in inches. If unsure, just fill what you know — we'll take it from there!</p>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1">Bust/Chest</label>
+                                <input type="text" id="bust" placeholder='e.g. 36"' class="w-full bg-dark-700/50 border border-gold-500/20 rounded-lg px-3 py-2 text-white placeholder-gray-600 text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1">Waist</label>
+                                <input type="text" id="waist" placeholder='e.g. 28"' class="w-full bg-dark-700/50 border border-gold-500/20 rounded-lg px-3 py-2 text-white placeholder-gray-600 text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1">Hips</label>
+                                <input type="text" id="hips" placeholder='e.g. 40"' class="w-full bg-dark-700/50 border border-gold-500/20 rounded-lg px-3 py-2 text-white placeholder-gray-600 text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1">Shoulder</label>
+                                <input type="text" id="shoulder" placeholder='e.g. 18"' class="w-full bg-dark-700/50 border border-gold-500/20 rounded-lg px-3 py-2 text-white placeholder-gray-600 text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1">Length</label>
+                                <input type="text" id="length" placeholder='e.g. 58"' class="w-full bg-dark-700/50 border border-gold-500/20 rounded-lg px-3 py-2 text-white placeholder-gray-600 text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-1">Sleeve Length</label>
+                                <input type="text" id="sleeve" placeholder='e.g. 24"' class="w-full bg-dark-700/50 border border-gold-500/20 rounded-lg px-3 py-2 text-white placeholder-gray-600 text-sm transition-all">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Image Upload -->
+                    <div class="border-t border-gold-500/10 pt-8">
+                        <h3 class="font-display text-xl font-bold mb-2 text-gold-gradient">Upload Reference Image</h3>
+                        <p class="text-gray-500 text-sm mb-6">Got a photo of the outfit you want? Upload it here — it'll be sent via WhatsApp along with your order!</p>
+                        
+                        <div id="uploadZone" class="upload-zone rounded-2xl p-8 text-center cursor-pointer transition-all" onclick="document.getElementById('imageUpload').click()">
+                            <input type="file" id="imageUpload" accept="image/*" multiple class="hidden">
+                            <div id="uploadPlaceholder">
+                                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gold-500/10 flex items-center justify-center">
+                                    <i data-lucide="upload" class="w-8 h-8 text-gold-400"></i>
+                                </div>
+                                <p class="text-gray-300 font-semibold mb-1">Drop your images here or click to browse</p>
+                                <p class="text-gray-500 text-xs">Supports JPG, PNG, WEBP (Max 5 images)</p>
+                            </div>
+                            <div id="imagePreviewGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-3 hidden"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-300 mb-2">Design Description / Special Instructions</label>
+                        <textarea id="description" rows="4" placeholder="Describe the outfit you want in detail — color, style, neckline, sleeves, etc." class="w-full bg-dark-700/50 border border-gold-500/20 rounded-xl px-4 py-3 text-white placeholder-gray-500 text-sm transition-all resize-none"></textarea>
+                    </div>
+                    
+                    <!-- Budget -->
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2">Budget Range</label>
+                            <select id="budget" class="w-full bg-dark-700/50 border border-gold-500/20 rounded-xl px-4 py-3 text-white text-sm transition-all appearance-none cursor-pointer">
+                                <option value="" class="bg-dark-800">Select budget range</option>
+                                <option value="Under GHS 200" class="bg-dark-800">Under GHS 200</option>
+                                <option value="GHS 200 - 500" class="bg-dark-800">GHS 200 - 500</option>
+                                <option value="GHS 500 - 1000" class="bg-dark-800">GHS 500 - 1,000</option>
+                                <option value="GHS 1000 - 2000" class="bg-dark-800">GHS 1,000 - 2,000</option>
+                                <option value="Above GHS 2000" class="bg-dark-800">Above GHS 2,000</option>
+                                <option value="Let's discuss" class="bg-dark-800">Let's discuss</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2">When do you need it?</label>
+                            <input type="date" id="deadline" class="w-full bg-dark-700/50 border border-gold-500/20 rounded-xl px-4 py-3 text-white text-sm transition-all">
+                        </div>
+                    </div>
+                    
+                    <!-- Submit -->
+                    <button type="submit" class="w-full gold-gradient text-dark-900 font-bold py-4 rounded-xl text-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-3 pulse-gold">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C1.564 6.26 6.134 1.694 11.05 1.694a9.86 9.86 0 017.007 2.902 9.84 9.84 0 012.9 7.002c-.003 4.917-4.07 8.987-8.905 8.987M20.52 3.449C18.247 1.224 15.248 0 12.05 0 5.463 0 .104 5.334.101 11.893c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 005.683 1.448h.005c6.585 0 11.946-5.335 11.949-11.893 0-3.176-1.24-6.165-3.495-8.411z"/></svg>
+                        Send Order via WhatsApp
+                    </button>
+                    
+                    <p class="text-center text-gray-500 text-xs">Your order details will be sent directly to our WhatsApp. If you uploaded images, please also send them in the chat after clicking submit.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-dark-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="fade-up inline-block text-gold-400 text-sm font-semibold uppercase tracking-widest mb-4">Testimonials</span>
+                <h2 class="fade-up font-display text-4xl sm:text-5xl font-bold mb-6">
+                    What Our <span class="text-gold-gradient">Clients Say</span>
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="fade-up stagger-1 glass-card rounded-2xl p-8 transition-all hover:-translate-y-2">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">"Cesca Fits made my wedding dress and it was absolutely stunning! The attention to detail was incredible. I felt like a queen on my special day."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gold-500/20 flex items-center justify-center">
+                            <span class="text-gold-400 font-bold text-sm">AK</span>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-sm">Akua Mensah</p>
+                            <p class="text-gray-500 text-xs">Wedding Dress</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-up stagger-2 glass-card rounded-2xl p-8 transition-all hover:-translate-y-2">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">"Best tailor in town! My suits always come out perfect. Professional, on time, and great quality. I don't go anywhere else anymore."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gold-500/20 flex items-center justify-center">
+                            <span class="text-gold-400 font-bold text-sm">KB</span>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-sm">Kwame Boateng</p>
+                            <p class="text-gray-500 text-xs">Suits & Kaftans</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-up stagger-3 glass-card rounded-2xl p-8 transition-all hover:-translate-y-2">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-gold-400 fill-gold-400"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">"I sent a picture of a dress I saw online and Cesca Fits recreated it perfectly for me. The whole WhatsApp ordering process is so convenient!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gold-500/20 flex items-center justify-center">
+                            <span class="text-gold-400 font-bold text-sm">FA</span>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-sm">Fatima Ahmed</p>
+                            <p class="text-gray-500 text-xs">Custom Dress</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div>
+                        <span class="fade-up inline-block text-gold-400 text-sm font-semibold uppercase tracking-widest mb-4">Contact Us</span>
+                        <h2 class="fade-up font-display text-4xl sm:text-5xl font-bold mb-6">
+                            Let's Create <span class="text-gold-gradient">Together</span>
+                        </h2>
+                        <p class="fade-up text-gray-400 text-lg">Ready to get started? Reach out to us on WhatsApp for inquiries, bookings, or just to chat about your next outfit!</p>
+                    </div>
+                    
+                    <div class="space-y-6 fade-up">
+                        <a href="https://wa.me/233530798232" target="_blank" class="flex items-center gap-4 group">
+                            <div class="w-14 h-14 rounded-xl bg-green-500/10 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
+                                <svg class="w-7 h-7 text-green-400" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C1.564 6.26 6.134 1.694 11.05 1.694a9.86 9.86 0 017.007 2.902 9.84 9.84 0 012.9 7.002c-.003 4.917-4.07 8.987-8.905 8.987M20.52 3.449C18.247 1.224 15.248 0 12.05 0 5.463 0 .104 5.334.101 11.893c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 005.683 1.448h.005c6.585 0 11.946-5.335 11.949-11.893 0-3.176-1.24-6.165-3.495-8.411z"/></svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-white">WhatsApp</p>
+                                <p class="text-gold-400 font-medium">0530 798 232</p>
+                            </div>
+                        </a>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-xl bg-gold-500/10 flex items-center justify-center">
+                                <i data-lucide="clock" class="w-7 h-7 text-gold-400"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-white">Working Hours</p>
+                                <p class="text-gray-400 text-sm">Mon - Sat: 8AM - 6PM</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-xl bg-gold-500/10 flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-7 h-7 text-gold-400"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-white">Location</p>
+                                <p class="text-gray-400 text-sm">Ghana</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-up">
+                    <div class="glass-card rounded-3xl p-8 sm:p-10 text-center">
+                        <div class="w-24 h-24 mx-auto mb-6 rounded-full green-500/20 flex items-center justify-center" style="background: rgba(37,211,102,0.1);">
+                            <svg class="w-12 h-12 text-green-400" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C1.564 6.26 6.134 1.694 11.05 1.694a9.86 9.86 0 017.007 2.902 9.84 9.84 0 012.9 7.002c-.003 4.917-4.07 8.987-8.905 8.987M20.52 3.449C18.247 1.224 15.248 0 12.05 0 5.463 0 .104 5.334.101 11.893c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 005.683 1.448h.005c6.585 0 11.946-5.335 11.949-11.893 0-3.176-1.24-6.165-3.495-8.411z"/></svg>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold mb-3">Chat With Us Now!</h3>
+                        <p class="text-gray-400 text-sm mb-6">Send us a message on WhatsApp for quick responses, quotes, and orders.</p>
+                        <a href="https://wa.me/233530798232?text=Hello%20Cesca%20Fits!%20I'm%20interested%20in%20your%20tailoring%20services." target="_blank" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold px-8 py-4 rounded-xl transition-colors text-lg">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C1.564 6.26 6.134 1.694 11.05 1.694a9.86 9.86 0 017.007 2.902 9.84 9.84 0 012.9 7.002c-.003 4.917-4.07 8.987-8.905 8.987M20.52 3.449C18.247 1.224 15.248 0 12.05 0 5.463 0 .104 5.334.101 11.893c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 005.683 1.448h.005c6.585 0 11.946-5.335 11.949-11.893 0-3.176-1.24-6.165-3.495-8.411z"/></svg>
+                            Chat on WhatsApp
+                        </a>
+                        <p class="text-gray-500 text-xs mt-4">0530 798 232</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 bg-dark-800 border-t border-gold-500/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center">
+                            <span class="font-display font-bold text-dark-900 text-lg">C</span>
+                        </div>
+                        <span class="font-display text-2xl font-bold text-gold-gradient">Cesca Fits</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">Premium custom fashion and tailoring for men and women. Your style, perfectly crafted.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 text-sm hover:text-gold-400 transition-colors">Home</a></li>
+                        <li><a href="#services" class="text-gray-400 text-sm hover:text-gold-400 transition-colors">Services</a></li>
+                        <li><a href="#gallery" class="text-gray-400 text-sm hover:text-gold-400 transition-colors">Gallery</a></li>
+                        <li><a href="#order" class="text-gray-400 text-sm hover:text-gold-400 transition-colors">Order Now</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><span class="text-gray-400 text-sm">Female Outfits</span></li>
+                        <li><span class="text-gray-400 text-sm">Male Outfits</span></li>
+                        <li><span class="text-gray-400 text-sm">Custom Designs</span></li>
+                        <li><span class="text-gray-400 text-sm">Alterations</span></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li><a href="https://wa.me/233530798232" target="_blank" class="text-gray-400 text-sm hover:text-gold-400 transition-colors flex items-center gap-2"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C1.564 6.26 6.134 1.694 11.05 1.694a9.86 9.86 0 017.007 2.902 9.84 9.84 0 012.9 7.002c-.003 4.917-4.07 8.987-8.905 8.987M20.52 3.449C18.247 1.224 15.248 0 12.05 0 5.463 0 .104 5.334.101 11.893c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 005.683 1.448h.005c6.585 0 11.946-5.335 11.949-11.893 0-3.176-1.24-6.165-3.495-8.411z"/></svg>0530 798 232</a></li>
+                        <li><span class="text-gray-400 text-sm flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4"></i>Mon-Sat: 8AM-6PM</span></li>
+                        <li><span class="text-gray-400 text-sm flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4"></i>Ghana</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gold-500/10 pt-8 text-center">
+                <p class="text-gray-500 text-sm">&copy; 2025 Cesca Fits. All rights reserved. | Crafted with <span class="text-gold-400">♥</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/233530798232?text=Hello%20Cesca%20Fits!%20I'm%20interested%20in%20your%20tailoring%20services." target="_blank" 
+       class="fixed bottom-6 right-6 z-50 w-16 h-16 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-2xl whatsapp-float transition-colors group"
+       title="Chat on WhatsApp">
+        <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26C1.564 6.26 6.134 1.694 11.05 1.694a9.86 9.86 0 017.007 2.902 9.84 9.84 0 012.9 7.002c-.003 4.917-4.07 8.987-8.905 8.987M20.52 3.449C18.247 1.224 15.248 0 12.05 0 5.463 0 .104 5.334.101 11.893c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 005.683 1.448h.005c6.585 0 11.946-5.335 11.949-11.893 0-3.176-1.24-6.165-3.495-8.411z"/></svg>
+        <span class="absolute -top-10 right-0 bg-dark-700 text-white text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Chat with us!</span>
+    </a>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-dark-900/80 backdrop-blur-sm px-4">
+        <div class="modal-content glass-card rounded-3xl p-8 sm:p-10 max-w-md w-full text-center">
+            <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-green-500/20 flex items-center justify-center">
+                <i data-lucide="check-circle" class="w-10 h-10 text-green-400"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold mb-3">Order Sent! 🎉</h3>
+            <p class="text-gray-400 text-sm mb-4" id="modalMessage">Your order details have been sent via WhatsApp. Please also send your reference images in the chat if you uploaded any.</p>
+            <p class="text-gold-400 text-sm font-semibold mb-6" id="modalImagesNote"></p>
+            <button onclick="closeModal()" class="gold-gradient text-dark-900 font-bold px-8 py-3 rounded-xl hover:opacity-90 transition-opacity">Got It!</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // ===== NAVBAR =====
+        const navbar = document.getElementById('navbar');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark-900/95', 'backdrop-blur-xl', 'shadow-xl', 'border-b', 'border-gold-500/10');
+            } else {
+                navbar.classList.remove('bg-dark-900/95', 'backdrop-blur-xl', 'shadow-xl', 'border-b', 'border-gold-500/10');
+            }
+        });
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuOpen = false;
+            });
+        });
+        
+        // ===== SCROLL ANIMATIONS =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        
+        document.querySelectorAll('.fade-up, .fade-left, .fade-right').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ===== GALLERY FILTER =====
+        const filterBtns = document.querySelectorAll('.gallery-filter');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.dataset.filter;
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                        item.style.animation = 'fadeInScale 0.4s ease forwards';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Style filter buttons
+        const styleFilterBtns = () => {
+            filterBtns.forEach(btn => {
+                if (btn.classList.contains('active')) {
+                    btn.style.background = 'linear-gradient(135deg, #D4A910, #F5C518)';
+                    btn.style.color = '#0A0A0A';
+                } else {
+                    btn.style.background = 'rgba(255,255,255,0.05)';
+                    btn.style.color = '#B0B0B0';
+                }
+            });
+        };
+        styleFilterBtns();
+        filterBtns.forEach(btn => btn.addEventListener('click', styleFilterBtns));
+        
+        // ===== GENDER SELECTION =====
+        const genderBtns = document.querySelectorAll('.gender-btn');
+        let selectedGender = 'female';
+        
+        genderBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                genderBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedGender = btn.dataset.gender;
+            });
+        });
+        
+        // Style gender buttons
+        const styleGenderBtns = () => {
+            genderBtns.forEach(btn => {
+                if (btn.classList.contains('active')) {
+                    btn.style.borderColor = '#F5C518';
+                    btn.style.background = 'rgba(212,169,16,0.1)';
+                } else {
+                    btn.style.borderColor = 'rgba(212,169,16,0.15)';
+                    btn.style.background = 'rgba(255,255,255,0.03)';
+                }
+            });
+        };
+        styleGenderBtns();
+        genderBtns.forEach(btn => btn.addEventListener('click', styleGenderBtns));
+        
+        // ===== IMAGE UPLOAD =====
+        const uploadZone = document.getElementById('uploadZone');
+        const imageUpload = document.getElementById('imageUpload');
+        const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+        const imagePreviewGrid = document.getElementById('imagePreviewGrid');
+        let uploadedImages = [];
+        
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+        
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('dragover');
+        });
+        
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            handleFiles(e.dataTransfer.files);
+        });
+        
+        imageUpload.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+        
+        function handleFiles(files) {
+            const maxFiles = 5;
+            const filesToAdd = Array.from(files).slice(0, maxFiles - uploadedImages.length);
+            
+            filesToAdd.forEach(file => {
+                if (!file.type.startsWith('image/')) return;
+                if (uploadedImages.length >= maxFiles) return;
+                
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    uploadedImages.push({ name: file.name, data: e.target.result });
+                    renderPreviews();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        function renderPreviews() {
+            if (uploadedImages.length > 0) {
+                uploadPlaceholder.classList.add('hidden');
+                imagePreviewGrid.classList.remove('hidden');
+                imagePreviewGrid.innerHTML = '';
+                
+                uploadedImages.forEach((img, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'preview-img relative aspect-square rounded-lg overflow-hidden';
+                    div.innerHTML = `
+                        <img src="${img.data}" alt="${img.name}" class="w-full h-full object-cover">
+                        <button type="button" onclick="removeImage(${index})" class="absolute top-1 right-1 w-6 h-6 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center transition-colors">
+                            <svg class="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                        </button>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-dark-900/80 to-transparent p-1">
+                            <p class="text-white text-[10px] truncate">${img.name}</p>
+                        </div>
+                    `;
+                    imagePreviewGrid.appendChild(div);
+                });
+                
+                // Add "add more" button if under limit
+                if (uploadedImages.length < 5) {
+                    const addMore = document.createElement('div');
+                    addMore.className = 'aspect-square rounded-lg border-2 border-dashed border-gold-500/30 flex items-center justify-center cursor-pointer hover:border-gold-500/60 transition-colors';
+                    addMore.innerHTML = '<svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>';
+                    addMore.onclick = (e) => {
+                        e.stopPropagation();
+                        document.getElementById('imageUpload').click();
+                    };
+                    imagePreviewGrid.appendChild(addMore);
+                }
+            } else {
+                uploadPlaceholder.classList.remove('hidden');
+                imagePreviewGrid.classList.add('hidden');
+            }
+        }
+        
+        function removeImage(index) {
+            uploadedImages.splice(index, 1);
+            renderPreviews();
+        }
+        
+        // Make removeImage global
+        window.removeImage = removeImage;
+        
+        // ===== FORM SUBMISSION TO WHATSAPP =====
+        const orderForm = document.getElementById('orderForm');
+        const successModal = document.getElementById('successModal');
+        
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const outfitType = document.getElementById('outfitType').value;
+            const fabric = document.getElementById('fabric').value;
+            const bust = document.getElementById('bust').value.trim();
+            const waist = document.getElementById('waist').value.trim();
+            const hips = document.getElementById('hips').value.trim();
+            const shoulder = document.getElementById('shoulder').value.trim();
+            const length = document.getElementById('length').value.trim();
+            const sleeve = document.getElementById('sleeve').value.trim();
+            const description = document.getElementById('description').value.trim();
+            const budget = document.getElementById('budget').value;
+            const deadline = document.getElementById('deadline').value;
+            
+            if (!fullName || !phone || !outfitType) {
+                alert('Please fill in all required fields (Name, Phone, Outfit Type)');
+                return;
+            }
+            
+            // Build WhatsApp message
+            let message = `🧵 *CESCA FITS - NEW ORDER* 🧵\n\n`;
+            message += `━━━━━━━━━━━━━━━━━━\n`;
+            message += `👤 *Customer Details*\n`;
+            message += `• Name: ${fullName}\n`;
+            message += `• Phone: ${phone}\n`;
+            if (email) message += `• Email: ${email}\n`;
+            message += `• Gender: ${selectedGender === 'female' ? '👩 Female' : '👨 Male'}\n`;
+            message += `\n`;
+            message += `👗 *Order Details*\n`;
+            message += `• Outfit Type: ${outfitType}\n`;
+            if (fabric) message += `• Fabric: ${fabric}\n`;
+            if (budget) message += `• Budget: ${budget}\n`;
+            if (deadline) message += `• Needed by: ${deadline}\n`;
+            message += `\n`;
+            message += `📏 *Measureures*\n`;
+            if (bust) message += `• Bust/Chest: ${bust}\n`;
+            if (waist) message += `• Waist: ${waist}\n`;
+            if (hips) message += `• Hips: ${hips}\n`;
+            if (shoulder) message += `• Shoulder: ${shoulder}\n`;
+            if (length) message += `• Length: ${length}\n`;
+            if (sleeve) message += `• Sleeve: ${sleeve}\n`;
+            if (!bust && !waist && !hips && !shoulder && !length && !sleeve) {
+                message += `• (No measurements provided — will need to take them)\n`;
+            }
+            message += `\n`;
+            if (description) {
+                message += `📝 *Description/Instructions*\n`;
+                message += `${description}\n\n`;
+            }
+            
+            // Image note
+            const hasImages = uploadedImages.length > 0;
+            if (hasImages) {
+                message += `📸 *Reference Images: ${uploadedImages.length} uploaded*\n`;
+                message += `(Customer will send images in chat)\n\n`;
+            }
+            
+            message += `━━━━━━━━━━━━━━━━━━\n`;
+            message += `Sent from Cesca Fits website`;
+            
+            // Encode and open WhatsApp
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/233530798232?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+            
+            // Show modal
+            const modalImagesNote = document.getElementById('modalImagesNote');
+            if (hasImages) {
+                modalImagesNote.textContent = `📸 You have ${uploadedImages.length} reference image(s). Please send them in the WhatsApp chat that just opened!`;
+                modalImagesNote.style.display = 'block';
+            } else {
+                modalImagesNote.style.display = 'none';
+            }
+            
+            successModal.classList.add('active');
+            
+            // Re-initialize icons for modal
+            lucide.createIcons();
+        });
+        
+        function closeModal() {
+            successModal.classList.remove('active');
+        }
+        
+        window.closeModal = closeModal;
+        
+        // Close modal on overlay click
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) closeModal();
+        });
+        
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+
+</body>
+</html>
